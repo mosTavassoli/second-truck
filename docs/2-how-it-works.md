@@ -4,30 +4,26 @@ This page describes the finished system. We build it in [five steps](3-the-plan.
 
 ## The parts
 
+These are parts of our program, not people. The only person is the **shift leader**.
+
 ```text
-   Simulated warehouse                 One Java program                      Person
- ┌─────────────────────┐        ┌──────────────────────────┐
- │ orders, workers,    │ events │ 1. State                 │
- │ trucks, surprises   │───────▶│    what is true now      │
- │                     │        │ 2. Tester                │        ┌──────────────┐
- │                     │        │    tries each choice     │───────▶│ sees choices │
- │                     │ action │ 3. Decision              │ yes/no │ says yes/no  │
- │                     │◀───────│    check again, then act │◀───────│              │
- └─────────────────────┘        │ 4. Score                 │        └──────────────┘
-                                │    promise and result    │
-                                └────────────┬─────────────┘
-                                             │
-                                        PostgreSQL
+State  ->  Tester  ->  Shift leader  ->  Decision  ->  Score
 ```
 
-| Part | Its one job |
-|---|---|
-| **Simulated warehouse** | Plays the real world. It knows surprises that the tester does not know |
-| **State** | Knows the truth now: orders, workers, trucks |
-| **Tester** | Copies the state and plays each choice many times, fast |
-| **Decision** | Saves the person's answer, checks that it is still valid, and acts once |
-| **Score** | Compares the promise with the result |
-| **Message reader** (last step) | Uses AI to turn a written message into rules |
+| Part | What it does | In the example from page 1 |
+|---|---|---|
+| **Simulated warehouse** | Pretends to be the real warehouse. It has surprises that the tester does not know | Workers prepare orders, trucks leave |
+| **State** | Remembers what is true now | "Cold has 2 workers. 28 orders are needed." |
+| **Tester** | Tries every choice on a copy, many times | "A: 8 late. B: 10 late. C: 2 late." |
+| **Shift leader** (a person) | Says yes or no | "Yes, choice C." |
+| **Decision** | Checks that nothing changed, then does it one time | "The worker is still free. Move them." |
+| **Score** | Compares the promise with the result | "I said 2 late. It was 3." |
+| **Message reader** (last step, with AI) | Turns a written message into a rule | "Cold is slow" becomes: cold works at half speed |
+
+The tester is like a computer game. You save the game, try something, and see what happens. Then you load the save and
+try something else. The real warehouse never notices.
+
+Everything is one Java program. From step 2, it saves its data in PostgreSQL.
 
 ## One decision, step by step
 
