@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  Before Dispatch: a simulated two-area warehouse. The system tests choices on a copy, a person approves,
+  Second Truck: a simulated two-area warehouse. The system tests choices on a copy, a person approves,
   and the system keeps score of its predictions. Read docs/1-the-idea.md first.
   Java 21. One program. No Kafka, Kubernetes, or extra services without an entry in docs/decisions.md.
   The owner reads every document. Write simple English (A2), short sentences, and one example with numbers.

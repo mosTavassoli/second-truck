@@ -4,6 +4,8 @@ Short notes: what we chose, and why. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-22 | The name is Second Truck | It tells the story. A quick search found no software project with this purpose. This is not a legal check |
+| 2026-12-22 | No commit of code before Mostafa has read it | The owner must know which code belongs to which task |
 | 2026-12-22 | We write all numbers before practice, and we removed the "3 of 5 choices" test | Astra's second review: a useless move could pass that test, and a good system could fail it |
 | 2026-12-22 | Think big, build small: six levels, and one new technology at a time | The owner wants a system that grows close to real life without becoming a mess |
 | 2026-12-22 | No code before Mostafa can explain the plan | The owner must understand the project |
@@ -16,5 +18,4 @@ Short notes: what we chose, and why. Newest first.
 
 ## Open questions
 
-- The name. "Before Dispatch" is a working name. We have not checked if it is free.
 - Is a free local AI model good enough for step 5? We test this before we plan step 5.

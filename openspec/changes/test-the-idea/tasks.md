@@ -2,10 +2,10 @@
 
 ## 1. Understand
 
-- [ ] 1.1 Mostafa reads pages 1 to 4 and asks about every unclear word
-- [ ] 1.2 Mostafa explains without looking: the problem, the five choices, and how the idea can fail
-- [ ] 1.3 We fix the pages that were hard to explain
-- [ ] 1.4 We agree on the numbers table in `design.md` and save it in Git, before any practice
+- [x] 1.1 Mostafa reads pages 1 to 4 and asks about every unclear word
+- [x] 1.2 Mostafa explains without looking: the problem, the five choices, and how the idea can fail
+- [x] 1.3 We fix the pages that were hard to explain
+- [x] 1.4 We agree on the numbers table in `design.md` and save it in Git, before any practice
 
 **No code before this line.**
 

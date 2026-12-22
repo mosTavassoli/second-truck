@@ -1,10 +1,10 @@
-# Before Dispatch
+# Second Truck
 
-*(working name)*
+The choice that saves the first truck can hurt the second one.
 
 **A warehouse assistant that tests each way to move workers, asks a person, and keeps score of how often it was right.**
 
-**Status: planning. There is no code yet.**
+**Status: step 1, testing the idea.** See the [tasks](openspec/changes/test-the-idea/tasks.md).
 
 ## Read in this order
 
@@ -22,7 +22,7 @@
 1. **Read.** Every step starts as a short plan in `openspec/changes/`.
 2. **Explain.** Mostafa explains the plan without looking at it. If that is hard, the plan is wrong, and we fix the plan.
 3. **Build.** One small task at a time. Each task says which files it touches.
-4. **Check.** We run it, look at real numbers, and tick the task.
-5. **Close.** The plan moves to the archive, and `openspec/specs/` says what the system does now.
+4. **Check.** We run it, and Mostafa reads the code. Only then we commit. The commit starts with the task number.
+5. **Close.** When all tasks of a step are done, the plan moves to the archive, and `openspec/specs/` says what the system does now.
 
 No code is written before point 2.
