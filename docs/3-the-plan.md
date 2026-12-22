@@ -1,6 +1,10 @@
 # 3. The plan
 
-Five steps. **Each step is finished and useful alone**, so we can stop after any of them.
+**Think big, build small.** Version 1 has five steps. After that, the system can grow level by level.
+
+## Version 1
+
+**Each step is finished and useful alone**, so we can stop after any of them.
 
 | Step | What you can show | Done when |
 |---|---|---|
@@ -9,6 +13,30 @@ Five steps. **Each step is finished and useful alone**, so we can stop after any
 | **3. Make it safe** | Proof that it survives trouble | Double clicks, old answers, and crashes never move a worker twice |
 | **4. Keep score** | "Inside my range 82 times out of 100" *(example)* | Every decision has a promise and a result, and weak areas get a warning |
 | **5. Read messages** | Write "cold is half speed" and see the rule | The AI is compared with simple text rules on messages it has not seen |
+
+## The big picture, after version 1
+
+Each level makes the system closer to a real one. **We plan a level only when the level before it is finished.**
+
+| Level | The real problem | What it brings |
+|---|---|---|
+| **1. One warehouse** (version 1) | Should I move workers? | Java, Spring Boot, PostgreSQL, a little AI |
+| **2. Two systems** | In real life, the warehouse is a different system. Its messages come late, twice, or in the wrong order | Kafka |
+| **3. It runs all day** | It must work at night, when nobody looks. We must see problems and update it without stopping | Monitoring, alerts, automatic deployment, Kubernetes |
+| **4. More decisions** | Milk is missing. A machine is slow. Too many orders come | Stock, and many people changing the same data |
+| **5. An AI agent** | Somebody must find out *why* cold is slow, and suggest a new choice | An agent with tools and limits. A good score gives it more freedom, a bad score takes it away |
+| **6. Many warehouses** | Two warehouses share trucks and products | Many systems that must agree |
+
+### The rule for new technology
+
+A new technology may enter only when:
+
+1. we can **show the problem** without it, for example with a test that fails,
+2. we add **one** at a time,
+3. the reason is written in [decisions](decisions.md).
+
+Example: we do not add Kafka because it is modern. At level 2, we first show that a message is lost when our program is
+down. Then Kafka solves it.
 
 ## When we stop or change
 
