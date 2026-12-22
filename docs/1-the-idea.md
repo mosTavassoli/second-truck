@@ -13,37 +13,65 @@ It sounds easy. It is not.
 
 ## One example with numbers
 
-Each worker prepares 20 orders an hour. Changing area takes 10 minutes. An order that misses its truck waits until
-tomorrow.
+**The team**
 
-| | Workers | Orders for 15:00 | Orders for 16:00 |
-|---|---:|---:|---:|
-| Cold | 4 | 100 | 60 |
-| Dry | 6 | 90 | 130 |
+- Cold has **2 workers**. Dry has **3 workers**.
+- One worker prepares **10 orders an hour**.
+- A worker who changes area walks for 12 minutes. So in that hour, the worker prepares only **8**.
 
-Cold can prepare 80 orders by 15:00, but it needs 100. So 20 orders will be late. What should we do?
+**The work**
 
-| Choice | Late at 15:00 | Late at 16:00 | **All late orders** |
-|---|---:|---:|---:|
-| Do nothing | 20 | 0 | **20** |
-| Move 1 worker to cold | 4 | 20 | **24** |
-| Move 2 workers to cold | 10 | 50 | **60** |
-| Move 1 now, and back at 15:00 | 4 | 4 | **8** |
+- The **15:00 truck** needs 28 cold orders and 20 dry orders.
+- The **16:00 truck** needs 10 cold orders and 32 dry orders.
 
-**Why are 4 orders still late when one worker helps?** The worker walks for 10 minutes, so only 50 minutes are left. One
-order takes 3 minutes, so the worker prepares 16 orders, not 20. Cold gets 80 + 16 = 96 orders. It needs 100.
+Now we try three choices.
 
-**Why are 20 orders late at 16:00?** Dry now has 5 workers. They prepare 100 orders by 15:00: 90 for the first truck and
-10 for the second. In the next hour they prepare 100 more. That is 110 for the second truck. It needs 130.
+### Choice A: do nothing
 
-**Why is moving 2 workers the worst choice?** They leave together at 14:00 and arrive at 14:10. Cold gets
-80 + 16 + 16 = 112 orders, more than it needs. But dry has only 4 workers left. They prepare 80 orders an hour, so 10
-are late at 15:00 and 50 at 16:00.
+| | Ready | Needed | |
+|---|---:|---:|---|
+| 15:00 truck, cold | 20 | 28 | **8 late** |
+| 15:00 truck, dry | 20 | 20 | OK |
+| 16:00 truck, cold | 10 | 10 | OK |
+| 16:00 truck, dry | 32 | 32 | OK |
 
-In this first version, workers can move only at 14:00 or at 15:00.
+Cold has 2 workers, so it prepares only 20. **Total: 8 late.**
 
-**Moving one worker helps the first truck and hurts the second.** If you look only at 15:00, you make the day worse.
-The best choice is easy to miss.
+Dry has 3 workers and prepares 30 in the first hour. It needs only 20, so it starts early on the next truck.
+
+### Choice B: move 1 worker to cold
+
+| | Ready | Needed | |
+|---|---:|---:|---|
+| 15:00 truck, cold | 20 + 8 = 28 | 28 | OK |
+| 15:00 truck, dry | 20 | 20 | OK |
+| 16:00 truck, cold | 10 | 10 | OK |
+| 16:00 truck, dry | 20 | 32 | **12 late** |
+
+The first truck is perfect. But dry now has only 2 workers, and the second truck suffers. **Total: 12 late. This is worse
+than doing nothing.**
+
+### Choice C: move 1 worker to cold, and back at 15:00
+
+| | Ready | Needed | |
+|---|---:|---:|---|
+| 15:00 truck, cold | 20 + 8 = 28 | 28 | OK |
+| 15:00 truck, dry | 20 | 20 | OK |
+| 16:00 truck, cold | 10 | 10 | OK |
+| 16:00 truck, dry | 20 + 8 = 28 | 32 | **4 late** |
+
+The worker helps cold, then goes back to help dry. **Total: 4 late. This is the best.**
+
+### What we learn
+
+| Choice | Late orders |
+|---|---:|
+| A. Do nothing | 8 |
+| B. Move 1 worker | 12 |
+| **C. Move 1 worker, then back** | **4** |
+
+**Choice B looks perfect at 15:00. At 16:00 you see that it was a mistake.** That is why the system must look at the whole
+day, not only the next truck.
 
 Real days are harder. Workers are not equally fast. Machines slow down. New orders arrive.
 

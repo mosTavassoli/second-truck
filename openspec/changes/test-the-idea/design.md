@@ -18,7 +18,7 @@ simulated warehouse.
 - Two areas, **cold** and **dry**. Ten workers. Trucks at 15:00 and 16:00.
 - Each order belongs to one area and one truck.
 - A worker prepares orders one by one, first for the next truck. Then the worker prepares orders for the later truck.
-- Changing area takes 10 minutes. A worker finishes the current order first.
+- Changing area takes 12 minutes. A worker finishes the current order first.
 - An order that misses its truck is late. Nobody works on it after that.
 - New orders for the 16:00 truck can arrive until 15:00.
 
