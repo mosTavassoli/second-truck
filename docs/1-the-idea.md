@@ -46,8 +46,12 @@ Cold has 2 workers, so it prepares only 20 in the first hour. **Total: 8 late.**
 | 16:00 truck, cold | 10 | 10 | OK |
 | 16:00 truck, dry | 20 | 30 | **10 late** |
 
-The first truck is perfect. But dry now has only 2 workers, and the second truck suffers. **Total: 10 late. This is worse
-than doing nothing.**
+Follow the worker who moved:
+
+- **14:00 to 15:00:** walks to cold and works there. Cold gets 8 more orders.
+- **15:00 to 16:00:** is still in cold. Dry has only 2 workers, so it prepares 2 x 10 = 20. It needs 30.
+
+The first truck is perfect, but the second one suffers. **Total: 10 late. This is worse than doing nothing.**
 
 ### Choice C: move 1 worker to cold, and back at 15:00
 
@@ -58,7 +62,12 @@ than doing nothing.**
 | 16:00 truck, cold | 10 | 10 | OK |
 | 16:00 truck, dry | 20 + 8 = 28 | 30 | **2 late** |
 
-The worker helps cold, then goes back to help dry. **Total: 2 late. This is the best.**
+Follow the worker again:
+
+- **14:00 to 15:00:** walks to cold and works there. Cold gets 8 more orders.
+- **15:00 to 16:00:** walks back to dry and works there. Dry gets 8 more orders: 20 + 8 = 28. It needs 30.
+
+**Total: 2 late. This is the best.**
 
 ### What we learn
 
