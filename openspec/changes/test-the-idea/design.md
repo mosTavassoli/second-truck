@@ -15,14 +15,19 @@ simulated warehouse.
 
 ### 1. The shift
 
-- Two areas, **cold** and **dry**. Ten workers. Trucks at 15:00 and 16:00.
+- Two areas, **cold** and **dry**. Ten workers. Trucks at 15:00 and 16:00. (The small example on page 1 has five workers.)
 - Each order belongs to one area and one truck.
-- A worker prepares orders one by one, first for the next truck. Then the worker prepares orders for the later truck.
+- A worker prepares orders one by one, first for the next truck, then for the later truck. Work for the second truck can
+  start before 15:00.
 - Changing area takes 12 minutes. A worker finishes the current order first.
-- An order that misses its truck is late. Nobody works on it after that.
-- New orders for the 16:00 truck can arrive until 15:00.
+- The program moves in steps of 6 seconds.
 
-Time is only a number in the program, so two hours take a very short time to play.
+**What happens at exactly 15:00, in this order:**
+
+1. Count the finished orders. An order finished at exactly 15:00 is in time.
+2. The truck leaves. Unfinished orders for it are late, and nobody works on them any more.
+3. The last new orders arrive.
+4. The player chooses a move.
 
 ### 2. The five choices
 
@@ -34,39 +39,56 @@ At 14:00 and again at 15:00, pick one:
 4. Move 1 worker to dry
 5. Move 2 workers to dry
 
-"Move one now and back at 15:00" is choice 2 at 14:00 and choice 4 at 15:00.
+- Every worker has a number. The workers with the lowest numbers in that area move.
+- Each area keeps at least one worker. A choice that breaks this is not allowed.
+- If two choices are equally good, take the one that moves fewer workers. If still equal, take the one to cold.
+
+On page 1, choice D is "move 1 to cold" at 14:00 and "move 2 to dry" at 15:00.
 
 ### 3. The three players
 
 | Player | How it decides |
 |---|---|
 | **Do nothing** | Never moves anyone |
-| **Simple rule** | Looks at the next truck. If one area will be late and the other has free time, it moves the fewest workers that solve it, at most 2. It decides again at 15:00, so it can send workers back |
-| **Tested choice** | Copies the shift, plays each choice 30 times, and takes the one with the fewest late orders on average. In these plays, it expects the simple rule to be used at 15:00 |
+| **Simple rule** | Checks all allowed choices with normal speed and walking time. Counts the late orders for the **next truck**, both areas together. Takes the choice with the fewest |
+| **Tested choice** | Plays each allowed choice 30 times on copies. Counts the late orders for **both trucks**. Takes the choice with the fewest on average |
 
-All three get the same information. When two choices are equal, the player takes the one that moves fewer workers.
+All three get the same information. The simple rule is strong: it finds choice D on page 1 alone.
 
-### 4. What is hidden
+At 14:00, the tester expects the simple rule to be used at 15:00. At 15:00 it tests again and may choose something else.
+We save both predictions and mark when the plan changed.
 
-The program that plays the "real" shift knows things the players do not:
+### 4. The numbers
 
-| Players know | Hidden |
-|---|---|
-| Orders waiting now | How many new orders will really come |
-| The usual speed of a worker | Each worker's real speed today |
-| "Cold is slow, about 30 minutes" | How slow it is, and how long it really lasts |
-| | In some shifts, a worker goes home early or an area stops for a while |
+**We write these before practice.** If practice shows a mistake, we may change a number, and we write what and why under
+"Changes" below. After the exam starts, nothing changes.
 
-The tester makes its own guesses about these. **Its guesses come from different numbers than the real shift**, so it can
-be wrong. We write all numbers in one file before the exam.
+| | In the real shift (hidden) | What the players know | What the tester imagines |
+|---|---|---|---|
+| Workers in cold at 14:00 | 3 to 7 of the 10 | Yes | |
+| Speed of a worker | 8 to 12 orders an hour, different for each | "10 an hour" | 9 to 11 |
+| Orders for 15:00, each area | 70% to 120% of what its workers can do in an hour | Yes | |
+| Orders for 16:00, each area | 70% to 120% of the same. 70% of them are there at 14:00 | The orders that are there, and the plan for the rest | |
+| Late new orders | 50% to 150% of the plan, between 14:00 and 15:00 | No | 75% to 125% of the plan |
+| Slow area | In half of the shifts, one area is slow from 14:00: 40% to 70% speed for 15 to 60 minutes | "Half speed, about 30 minutes" | Half speed, 20 to 40 minutes |
+| Still slow at 15:00 | | "Still slow, about 10 minutes more" | 5 to 20 minutes more |
+| A worker goes home | In 10% of the shifts, between 14:10 and 15:50 | Only after it happens | Never |
+| An area stops | In 15% of the shifts, for 10 to 20 minutes | Only after it happens | Never |
+
+Every value in a range has the same chance. These numbers are invented. They are not from a real warehouse.
 
 ### 5. A fair comparison
 
 - A **seed** is a number that creates a shift. The same seed always gives the same shift.
-- The three players play the same seeds. So one of them cannot get easier days.
+- Each surprise belongs to a worker or a time. So a player's choice cannot change which surprises come.
+- The three players play the same seeds. The five choices are tested on the same 30 imagined futures.
+- The tester gets a copy **without** the hidden numbers.
 - Practice uses seeds 1 to 200. The exam uses seeds 10001 to 10100.
-- To check for luck, we take the 100 results, mix them again 10,000 times, and look at the range that covers 95% of the
-  answers. If this range does not include "no difference", we say it is not just luck.
+- **The prediction** is the middle 80%: we play 30 times, remove the 3 lowest and the 3 highest results, and keep the rest
+  as the range. We also write how wide the range is, because "0 to 100" is always right and useless.
+- **Is it luck?** We pick 100 shifts from the exam results at random. The same shift can come more than once. The two
+  players always stay together. We do this 10,000 times, with seed 12345. The middle 95% of the differences must all be
+  better for the tested choice.
 
 ### 6. The files
 
@@ -83,7 +105,12 @@ One Maven project. About six small classes:
 
 ## Risks / Trade-offs
 
-- **We make the problem too kind to our idea.** → The simple rule is strong, it can decide twice, and the exam runs once.
+- **We make the problem too kind to our idea.** → The simple rule is strong, it can decide twice, the numbers are written
+  first, and the exam runs once.
 - **The tester and the real shift share one mistake.** → They share `ShiftPlayer`. So we check it against the example we
   calculated by hand.
 - **We learn only about our own simulation.** → We say this next to every result.
+
+## Changes
+
+None yet.

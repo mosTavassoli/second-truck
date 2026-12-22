@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: Try every choice on a copy
-The tester SHALL play each of the five choices on copies of the shift and SHALL NOT change the shift itself.
+The tester SHALL play each allowed choice on copies of the shift and SHALL NOT change the shift itself.
 
 #### Scenario: The shift stays the same
 - **GIVEN** a shift at 14:00
-- **WHEN** the tester has tried all five choices
+- **WHEN** the tester has tried all allowed choices
 - **THEN** the shift is exactly as it was before
 
 ### Requirement: Pick the choice with the fewest late orders
@@ -17,7 +17,8 @@ The tester SHALL pick the choice with the lowest average number of late orders o
 - **THEN** it picks the one that moves fewer workers
 
 ### Requirement: Make a prediction that can be wrong
-The tester SHALL save a range of expected late orders for the choice it picks, before the shift continues.
+At 14:00 and at 15:00, the tester SHALL save a range of expected late orders for the choice it picks, before the shift
+continues. The range covers all orders that can still be late.
 
 #### Scenario: The result is compared later
 - **GIVEN** the tester predicted 5 to 12 late orders

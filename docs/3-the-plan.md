@@ -36,7 +36,7 @@ A new technology may enter only when:
 3. the reason is written in [decisions](decisions.md).
 
 Example: we do not add Kafka because it is modern. At level 2, we first show that a message is lost when our program is
-down. Then Kafka solves it.
+down. Then we test if Kafka solves it. If something simpler works, we use that.
 
 ## When we stop or change
 

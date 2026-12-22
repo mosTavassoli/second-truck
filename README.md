@@ -2,7 +2,7 @@
 
 *(working name)*
 
-**A warehouse assistant that tests every decision, asks a person, and keeps score of how often it was right.**
+**A warehouse assistant that tests each way to move workers, asks a person, and keeps score of how often it was right.**
 
 **Status: planning. There is no code yet.**
 

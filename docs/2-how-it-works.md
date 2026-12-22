@@ -18,7 +18,7 @@ State  ->  Tester  ->  Shift leader  ->  Decision  ->  Score
 | **Shift leader** (a person) | Says yes or no | "Yes, choice C." |
 | **Decision** | Checks that nothing changed, then does it one time | "The worker is still free. Move them." |
 | **Score** | Compares the promise with the result | "I said 2 late. It was 3." |
-| **Message reader** (last step, with AI) | Turns a written message into a rule | "Cold is slow" becomes: cold works at half speed |
+| **Message reader** (last step, with AI) | Turns a written message into a rule | "Cold is half speed today" becomes: cold prepares 5 orders an hour for each worker |
 
 An easy way to remember:
 
@@ -40,8 +40,10 @@ Everything is one Java program. From step 2, it saves its data in PostgreSQL.
 | 14:00:01 | The tester plays 5 choices, 30 times each | The prediction for each choice |
 | 14:00:20 | The shift leader says yes to "move 1" | Who said yes, and when |
 | 14:00:20 | The system checks again: is that worker still free? | Yes: act once. No: refuse and say why |
-| 15:00:00 | The truck leaves | How many orders were late |
-| 15:00:01 | The score is updated | "Promised 5 to 12. Result 9." |
+| 15:00:00 | The first truck leaves | How many orders were late |
+| 15:00:01 | The system tests again, because it knows more now | A new prediction, and if the plan changed |
+| 16:00:00 | The second truck leaves | How many orders were late in total |
+| 16:00:01 | The score is updated for both predictions | "Promised 5 to 12. Result 9." |
 
 ## Three rules we never break
 
@@ -51,8 +53,8 @@ Everything is one Java program. From step 2, it saves its data in PostgreSQL.
 
 ## The hard problem: do not fool ourselves
 
-Our "real world" is also a simulation. If it used the same numbers as the tester, every prediction would be right, and
-the score would mean nothing.
+Our "real world" is also a simulation. If the tester knew the future, the test would be too easy, and the score would
+mean nothing.
 
 So the simulated warehouse has things the tester **does not know**: some workers are slower today, a slowdown lasts
 longer than reported, or somebody goes home early. The tester must be able to be wrong.

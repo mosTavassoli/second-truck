@@ -17,18 +17,21 @@ The simple rule must be a good one. Beating a stupid rule proves nothing.
 
 ## How we decide
 
-We use 200 **practice shifts** to build and fix the program. Then we save the rules in Git and play 100 **exam shifts**
-that we have never used, **one time**.
+We write all the numbers down **first**. Then we use 200 **practice shifts** to build and fix the program. Then we save
+everything in Git and play 100 **exam shifts** that we have never used, **one time**.
 
-The idea passes only if all three are true:
+The idea passes only if both are true:
 
 | Test | Pass |
 |---|---|
-| **Better** | At least 10% fewer late orders than the simple rule, and the difference is not just luck |
-| **Not obvious** | At least 3 of the 5 choices are each used in 10% or more of the decisions |
-| **Fast** | One decision takes less than 2 seconds on this laptop |
+| **Better** | If the simple rule has 100 late orders in total, the tested choice has 90 or fewer, and the difference is not just luck |
+| **Fast** | 95 of 100 decisions take less than 2 seconds on this laptop |
 
-We also write down how often the real result was inside the predicted range. This is not part of the pass or fail.
+If the simple rule has fewer than 100 late orders in the whole exam, the shifts were too easy. Then the test gives **no
+answer**, not a pass.
+
+We also write down two things that are not part of the pass or fail: which choices were used, and how often the real
+result was inside the predicted range.
 
 **If it fails,** we publish the result. We may change the problem once and use 100 new exam shifts. If it fails again, we
 stop.

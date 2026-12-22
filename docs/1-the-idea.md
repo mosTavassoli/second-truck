@@ -24,7 +24,7 @@ It sounds easy. It is not.
 - The **15:00 truck** needs 28 cold orders and 20 dry orders.
 - The **16:00 truck** needs 10 cold orders and 30 dry orders.
 
-Now we try three choices.
+Now we try four choices.
 
 ### Choice A: do nothing
 
@@ -67,7 +67,20 @@ Follow the worker again:
 - **14:00 to 15:00:** walks to cold and works there. Cold gets 8 more orders.
 - **15:00 to 16:00:** walks back to dry and works there. Dry gets 8 more orders: 20 + 8 = 28. It needs 30.
 
-**Total: 2 late. This is the best.**
+**Total: 2 late. This is the best so far.**
+
+### Choice D: move 1 worker to cold, and send 2 back at 15:00
+
+Can we do better? Yes. After 15:00, cold needs only 10 orders, and one worker can do that. So **two** workers go to dry.
+
+| | Ready | Needed | |
+|---|---:|---:|---|
+| 15:00 truck, cold | 20 + 8 = 28 | 28 | OK |
+| 15:00 truck, dry | 20 | 20 | OK |
+| 16:00 truck, cold | 10 | 10 | OK |
+| 16:00 truck, dry | 20 + 8 + 8 = 36 possible | 30 | OK |
+
+**Total: 0 late. This is the best.** Choice C looked good, and we almost stopped there.
 
 ### What we learn
 
@@ -75,10 +88,14 @@ Follow the worker again:
 |---|---:|
 | A. Do nothing | 8 |
 | B. Move 1 worker | 10 |
-| **C. Move 1 worker, then back** | **2** |
+| C. Move 1 worker, then back | 2 |
+| **D. Move 1 worker, then send 2 back** | **0** |
 
 **Choice B looks perfect at 15:00. At 16:00 you see that it was a mistake.** That is why the system must look at the whole
-day, not only the next truck.
+day, not only the next truck. And D is easy to miss.
+
+This example is small, so a good simple rule also finds D. Our system must be better on **hard** days, with slow workers
+and surprises. We do not know yet if it is. That is the first thing we test.
 
 Real days are harder. Workers are not equally fast. Machines slow down. New orders arrive.
 

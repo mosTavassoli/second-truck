@@ -4,6 +4,7 @@ Short notes: what we chose, and why. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-22 | We write all numbers before practice, and we removed the "3 of 5 choices" test | Astra's second review: a useless move could pass that test, and a good system could fail it |
 | 2026-12-22 | Think big, build small: six levels, and one new technology at a time | The owner wants a system that grows close to real life without becoming a mess |
 | 2026-12-22 | No code before Mostafa can explain the plan | The owner must understand the project |
 | 2026-12-22 | OpenSpec for plans, simple pages for the big picture | Short plans before code. Mostafa already knows OpenSpec from work |

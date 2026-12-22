@@ -20,6 +20,27 @@ The program SHALL play a shift with two areas and two trucks and count the order
 - **WHEN** 1 worker moves to cold at 14:00 and back to dry at 15:00
 - **THEN** 0 orders are late at 15:00 and 2 at 16:00
 
+#### Scenario: The hand example, one worker helps and two go back
+- **GIVEN** the same shift
+- **WHEN** 1 worker moves to cold at 14:00 and 2 workers move to dry at 15:00
+- **THEN** no order is late
+
+### Requirement: Finish exactly on time
+An order that is finished exactly when the truck leaves SHALL count as in time.
+
+#### Scenario: Finished at 15:00
+- **GIVEN** an order for the 15:00 truck
+- **WHEN** a worker finishes it at exactly 15:00
+- **THEN** the order is not late
+
+### Requirement: Each area keeps a worker
+The program SHALL refuse a move that leaves an area with no worker.
+
+#### Scenario: Only two workers in dry
+- **GIVEN** dry has 2 workers
+- **WHEN** a player looks at the allowed choices
+- **THEN** "move 2 workers to cold" is not one of them
+
 ### Requirement: Moving costs time
 A worker who changes area SHALL prepare no orders for 12 minutes.
 

@@ -5,12 +5,13 @@
 - [ ] 1.1 Mostafa reads pages 1 to 4 and asks about every unclear word
 - [ ] 1.2 Mostafa explains without looking: the problem, the five choices, and how the idea can fail
 - [ ] 1.3 We fix the pages that were hard to explain
+- [ ] 1.4 We agree on the numbers table in `design.md` and save it in Git, before any practice
 
 **No code before this line.**
 
 ## 2. Play one shift
 
-- [ ] 2.1 `Shift` and `ShiftPlayer`: play the hand example. **You see:** the same three totals as on page 1: 8, 10, 2
+- [ ] 2.1 `Shift` and `ShiftPlayer`: play the hand example. **You see:** the same four totals as on page 1: 8, 10, 2, 0
 - [ ] 2.2 `HiddenWorld`: create a shift from a seed. **You see:** two different seeds, two different days
 
 ## 3. The three players
@@ -22,7 +23,7 @@
 
 - [ ] 4.1 `Experiment` on the 200 practice shifts. **You see:** the first table
 - [ ] 4.2 We look at three shifts where the tested choice was wrong, and we understand why
-- [ ] 4.3 We write all numbers in one file and save everything in Git. **After this, we change nothing**
+- [ ] 4.3 We write every changed number under "Changes" and save everything in Git. **After this, we change nothing**
 
 ## 5. The exam
 
