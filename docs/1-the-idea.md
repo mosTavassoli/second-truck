@@ -101,20 +101,28 @@ Choosing workers is maths, so normal code does it. The AI reads what people writ
 
 It turns the message into rules the system can use. Normal code checks those rules. If the AI is not sure, it asks.
 
+## Is this a real problem?
+
+Yes. Warehouses call it **labor balancing**. A [2020 study](https://www.sciencedirect.com/science/article/abs/pii/S0360835220300036)
+describes shift leaders who move workers at the last minute, from experience, to save the next truck. It says this often
+hurts the area that loses workers. That is our example.
+
 ## What already exists
 
-We are not the first with any single part. We read about these projects and did not run them.
+Companies already sell tools for this. We read about these products and projects and did not run them.
 
-| Project | What it does |
+| Who | What it does |
 |---|---|
-| [WareTwin](https://github.com/WayneChou-bot/WareTwin) | Copies a simulated warehouse and compares "what if" scenarios |
-| [NVIDIA warehouse blueprint](https://github.com/NVIDIA-AI-Blueprints/Multi-Agent-Intelligent-Warehouse) | An AI suggests, rules check, a person approves, the result is checked |
-| [Picnic](https://jobs.picnic.app/en/blogs/our-vision-of-building-an-intelligent-control-center-for-fulfilment) | Suggests actions to the control room. Prediction and simulation are its next steps |
+| [CognitOps](https://cognitops.com/intraday-labor-planning-software-warehouses/) | Shows which orders may miss a truck and suggests moving workers. The shift leader decides |
+| [Fulfillment Engines](https://www.fulfillmentengines.com/self-balancing-labor-management) | Suggests moves, or makes them alone |
+| [Shipsy](https://shipsy.ai/insights/wave-planning-pick-pack-optimization) | Planned to simulate the next 4 hours and suggest moves |
+| [WareTwin](https://github.com/WayneChou-bot/WareTwin) | Open source. Copies a simulated warehouse and compares "what if" |
+| [NVIDIA warehouse blueprint](https://github.com/NVIDIA-AI-Blueprints/Multi-Agent-Intelligent-Warehouse) | Open source. An AI suggests, a person approves, the result is checked |
 | [Algenta](https://docs.algenta.ai/concepts/decision-memory) | Records business decisions and compares them with the result |
 
-**What we try to do differently:** put these parts together in one warehouse system, show every wrong prediction
-openly, and use the score. A kind of decision that is often wrong gets a warning. On 22 December 2026 we found no open
-project that does all of this for warehouse decisions. Our search was short, so we do not say "first" or "only".
+**So the idea is not new.** What we try to do well: an open system where anyone can see each promise next to the real
+result, including the wrong ones. On 22 December 2026 we found no open project that does this for warehouse decisions.
+Our search was short, so we do not say "first" or "only".
 
 ## What this is not
 
