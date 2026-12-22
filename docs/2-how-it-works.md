@@ -1,0 +1,71 @@
+# 2. How it works
+
+This page describes the finished system. We build it in [five steps](3-the-plan.md). Nothing here exists yet.
+
+## The parts
+
+```text
+   Simulated warehouse                 One Java program                      Person
+ ┌─────────────────────┐        ┌──────────────────────────┐
+ │ orders, workers,    │ events │ 1. State                 │
+ │ trucks, surprises   │───────▶│    what is true now      │
+ │                     │        │ 2. Tester                │        ┌──────────────┐
+ │                     │        │    tries each choice     │───────▶│ sees choices │
+ │                     │ action │ 3. Decision              │ yes/no │ says yes/no  │
+ │                     │◀───────│    check again, then act │◀───────│              │
+ └─────────────────────┘        │ 4. Score                 │        └──────────────┘
+                                │    promise and result    │
+                                └────────────┬─────────────┘
+                                             │
+                                        PostgreSQL
+```
+
+| Part | Its one job |
+|---|---|
+| **Simulated warehouse** | Plays the real world. It knows surprises that the tester does not know |
+| **State** | Knows the truth now: orders, workers, trucks |
+| **Tester** | Copies the state and plays each choice many times, fast |
+| **Decision** | Saves the person's answer, checks that it is still valid, and acts once |
+| **Score** | Compares the promise with the result |
+| **Message reader** (last step) | Uses AI to turn a written message into rules |
+
+## One decision, step by step
+
+| Time | What happens | What is saved |
+|---|---|---|
+| 14:00:00 | Cold is behind. The system sees danger for the 15:00 truck | The state at this moment |
+| 14:00:01 | The tester plays 5 choices, 30 times each | The prediction for each choice |
+| 14:00:20 | The shift leader says yes to "move 1" | Who said yes, and when |
+| 14:00:20 | The system checks again: is that worker still free? | Yes: act once. No: refuse and say why |
+| 15:00:00 | The truck leaves | How many orders were late |
+| 15:00:01 | The score is updated | "Promised 5 to 12. Result 9." |
+
+## Three rules we never break
+
+1. **The tester never touches the real state.** It works only on a copy.
+2. **One yes means one action.** Two clicks, or a crash in the middle, must not move a worker twice.
+3. **Old answers are refused.** If the warehouse changed after the question, the person is asked again.
+
+## The hard problem: do not fool ourselves
+
+Our "real world" is also a simulation. If it used the same numbers as the tester, every prediction would be right, and
+the score would mean nothing.
+
+So the simulated warehouse has things the tester **does not know**: some workers are slower today, a slowdown lasts
+longer than reported, or somebody goes home early. The tester must be able to be wrong.
+
+And we only know the result of the choice we made. For the others we have only a prediction, and we label it that way.
+
+## Technology
+
+| Need | Choice | Why |
+|---|---|---|
+| Language | Java 21 | You know it, and it is what you want to work with |
+| Step 1 | Plain Java and JUnit | Nothing to install or run |
+| From step 2 | Spring Boot and PostgreSQL | One program and one database are enough |
+| AI, last step | To be tested | A free local model first |
+
+**Not now:** Kafka, Kubernetes, many services, 3D pictures, robots. We add one only when a real problem needs it, and we
+write the reason in [decisions](decisions.md).
+
+Next: [The plan](3-the-plan.md)

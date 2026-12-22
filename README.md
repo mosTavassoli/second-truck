@@ -1,0 +1,28 @@
+# Before Dispatch
+
+*(working name)*
+
+**A warehouse assistant that tests every decision, asks a person, and keeps score of how often it was right.**
+
+**Status: planning. There is no code yet.**
+
+## Read in this order
+
+| | Page | You will know |
+|---|---|---|
+| 1 | [The idea](docs/1-the-idea.md) | The problem, one example with numbers, and what is different here |
+| 2 | [How it works](docs/2-how-it-works.md) | The parts, and what happens in one decision |
+| 3 | [The plan](docs/3-the-plan.md) | The five steps, and when we stop |
+| 4 | [Step 1: test the idea](openspec/changes/test-the-idea/proposal.md) | What we build first, and how it can fail |
+
+[Decisions](docs/decisions.md) lists what we chose and why.
+
+## How we work
+
+1. **Read.** Every step starts as a short plan in `openspec/changes/`.
+2. **Explain.** Mostafa explains the plan without looking at it. If that is hard, the plan is wrong, and we fix the plan.
+3. **Build.** One small task at a time. Each task says which files it touches.
+4. **Check.** We run it, look at real numbers, and tick the task.
+5. **Close.** The plan moves to the archive, and `openspec/specs/` says what the system does now.
+
+No code is written before point 2.

@@ -1,0 +1,31 @@
+# Step 1: tasks
+
+## 1. Understand
+
+- [ ] 1.1 Mostafa reads pages 1 to 4 and asks about every unclear word
+- [ ] 1.2 Mostafa explains without looking: the problem, the five choices, and how the idea can fail
+- [ ] 1.3 We fix the pages that were hard to explain
+
+**No code before this line.**
+
+## 2. Play one shift
+
+- [ ] 2.1 `Shift` and `ShiftPlayer`: play the hand example. **You see:** the same four totals as in the table: 20, 24, 60, 8
+- [ ] 2.2 `HiddenWorld`: create a shift from a seed. **You see:** two different seeds, two different days
+
+## 3. The three players
+
+- [ ] 3.1 `SimpleRule`. **You see:** what it chooses in the hand example, and why
+- [ ] 3.2 `TestedChoice`. **You see:** its five predictions for one shift, and the time it needs
+
+## 4. Practice
+
+- [ ] 4.1 `Experiment` on the 200 practice shifts. **You see:** the first table
+- [ ] 4.2 We look at three shifts where the tested choice was wrong, and we understand why
+- [ ] 4.3 We write all numbers in one file and save everything in Git. **After this, we change nothing**
+
+## 5. The exam
+
+- [ ] 5.1 Play the 100 exam shifts one time
+- [ ] 5.2 Write one page with the result: pass or fail, the table, and what it does not prove
+- [ ] 5.3 Mostafa explains the result without looking

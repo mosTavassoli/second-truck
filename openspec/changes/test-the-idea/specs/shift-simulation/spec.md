@@ -1,0 +1,39 @@
+## ADDED Requirements
+
+### Requirement: Play a shift
+The program SHALL play a shift with two areas and two trucks and count the orders that miss their truck.
+
+#### Scenario: The hand example, nobody moves
+- **GIVEN** cold has 4 workers and 100 orders for 15:00 and 60 for 16:00
+- **AND** dry has 6 workers and 90 orders for 15:00 and 130 for 16:00
+- **AND** every worker prepares exactly 20 orders an hour
+- **WHEN** nobody moves
+- **THEN** 20 orders are late
+
+#### Scenario: The hand example, one worker helps and goes back
+- **GIVEN** the same shift
+- **WHEN** 1 worker moves to cold at 14:00 and back to dry at 15:00
+- **THEN** 4 orders are late at 15:00 and 4 at 16:00
+
+### Requirement: Moving costs time
+A worker who changes area SHALL prepare no orders for 10 minutes.
+
+#### Scenario: One hour with a move
+- **GIVEN** a worker who prepares 20 orders an hour
+- **WHEN** the worker changes area at 14:00
+- **THEN** the worker finishes 16 orders by 15:00
+
+### Requirement: The same seed gives the same shift
+The program SHALL create exactly the same shift, with the same surprises, every time it gets the same seed.
+
+#### Scenario: Run it again
+- **WHEN** seed 7 is played two times with the same choices
+- **THEN** both runs give the same late orders
+
+### Requirement: Surprises stay hidden
+The program SHALL NOT give a player information about surprises that have not happened yet.
+
+#### Scenario: A worker goes home early
+- **GIVEN** a shift where a worker goes home at 14:40
+- **WHEN** a player decides at 14:00
+- **THEN** the player does not know about it
