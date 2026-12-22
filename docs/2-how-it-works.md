@@ -20,6 +20,13 @@ State  ->  Tester  ->  Shift leader  ->  Decision  ->  Score
 | **Score** | Compares the promise with the result | "I said 2 late. It was 3." |
 | **Message reader** (last step, with AI) | Turns a written message into a rule | "Cold is slow" becomes: cold works at half speed |
 
+An easy way to remember:
+
+- **State** is about **now**: "Dry has 3 workers."
+- **Tester** is about **if**: "If we move one, 10 orders will be late."
+- **Decision** is about **doing it**: "Move the worker."
+- **Score** is about **the past**: "I promised 2. It was 3."
+
 The tester is like a computer game. You save the game, try something, and see what happens. Then you load the save and
 try something else. The real warehouse never notices.
 
