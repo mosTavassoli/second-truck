@@ -36,6 +36,12 @@ order takes 3 minutes, so the worker prepares 16 orders, not 20. Cold gets 80 + 
 **Why are 20 orders late at 16:00?** Dry now has 5 workers. They prepare 100 orders by 15:00: 90 for the first truck and
 10 for the second. In the next hour they prepare 100 more. That is 110 for the second truck. It needs 130.
 
+**Why is moving 2 workers the worst choice?** They leave together at 14:00 and arrive at 14:10. Cold gets
+80 + 16 + 16 = 112 orders, more than it needs. But dry has only 4 workers left. They prepare 80 orders an hour, so 10
+are late at 15:00 and 50 at 16:00.
+
+In this first version, workers can move only at 14:00 or at 15:00.
+
 **Moving one worker helps the first truck and hurts the second.** If you look only at 15:00, you make the day worse.
 The best choice is easy to miss.
 
