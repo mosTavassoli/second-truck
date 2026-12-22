@@ -30,7 +30,13 @@ Cold can prepare 80 orders by 15:00, but it needs 100. So 20 orders will be late
 | Move 2 workers to cold | 10 | 50 | **60** |
 | Move 1 now, and back at 15:00 | 4 | 4 | **8** |
 
-**Moving one worker saves the first truck and hurts the second.** If you look only at 15:00, you make the day worse.
+**Why are 4 orders still late when one worker helps?** The worker walks for 10 minutes, so only 50 minutes are left. One
+order takes 3 minutes, so the worker prepares 16 orders, not 20. Cold gets 80 + 16 = 96 orders. It needs 100.
+
+**Why are 20 orders late at 16:00?** Dry now has 5 workers. They prepare 100 orders by 15:00: 90 for the first truck and
+10 for the second. In the next hour they prepare 100 more. That is 110 for the second truck. It needs 130.
+
+**Moving one worker helps the first truck and hurts the second.** If you look only at 15:00, you make the day worse.
 The best choice is easy to miss.
 
 Real days are harder. Workers are not equally fast. Machines slow down. New orders arrive.
