@@ -22,7 +22,7 @@ It sounds easy. It is not.
 **The work**
 
 - The **15:00 truck** needs 28 cold orders and 20 dry orders.
-- The **16:00 truck** needs 10 cold orders and 32 dry orders.
+- The **16:00 truck** needs 10 cold orders and 30 dry orders.
 
 Now we try three choices.
 
@@ -33,11 +33,9 @@ Now we try three choices.
 | 15:00 truck, cold | 20 | 28 | **8 late** |
 | 15:00 truck, dry | 20 | 20 | OK |
 | 16:00 truck, cold | 10 | 10 | OK |
-| 16:00 truck, dry | 32 | 32 | OK |
+| 16:00 truck, dry | 30 | 30 | OK |
 
-Cold has 2 workers, so it prepares only 20. **Total: 8 late.**
-
-Dry has 3 workers and prepares 30 in the first hour. It needs only 20, so it starts early on the next truck.
+Cold has 2 workers, so it prepares only 20 in the first hour. **Total: 8 late.**
 
 ### Choice B: move 1 worker to cold
 
@@ -46,9 +44,9 @@ Dry has 3 workers and prepares 30 in the first hour. It needs only 20, so it sta
 | 15:00 truck, cold | 20 + 8 = 28 | 28 | OK |
 | 15:00 truck, dry | 20 | 20 | OK |
 | 16:00 truck, cold | 10 | 10 | OK |
-| 16:00 truck, dry | 20 | 32 | **12 late** |
+| 16:00 truck, dry | 20 | 30 | **10 late** |
 
-The first truck is perfect. But dry now has only 2 workers, and the second truck suffers. **Total: 12 late. This is worse
+The first truck is perfect. But dry now has only 2 workers, and the second truck suffers. **Total: 10 late. This is worse
 than doing nothing.**
 
 ### Choice C: move 1 worker to cold, and back at 15:00
@@ -58,17 +56,17 @@ than doing nothing.**
 | 15:00 truck, cold | 20 + 8 = 28 | 28 | OK |
 | 15:00 truck, dry | 20 | 20 | OK |
 | 16:00 truck, cold | 10 | 10 | OK |
-| 16:00 truck, dry | 20 + 8 = 28 | 32 | **4 late** |
+| 16:00 truck, dry | 20 + 8 = 28 | 30 | **2 late** |
 
-The worker helps cold, then goes back to help dry. **Total: 4 late. This is the best.**
+The worker helps cold, then goes back to help dry. **Total: 2 late. This is the best.**
 
 ### What we learn
 
 | Choice | Late orders |
 |---|---:|
 | A. Do nothing | 8 |
-| B. Move 1 worker | 12 |
-| **C. Move 1 worker, then back** | **4** |
+| B. Move 1 worker | 10 |
+| **C. Move 1 worker, then back** | **2** |
 
 **Choice B looks perfect at 15:00. At 16:00 you see that it was a mistake.** That is why the system must look at the whole
 day, not only the next truck.

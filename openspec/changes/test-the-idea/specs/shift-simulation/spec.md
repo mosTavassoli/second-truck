@@ -5,7 +5,7 @@ The program SHALL play a shift with two areas and two trucks and count the order
 
 #### Scenario: The hand example, nobody moves
 - **GIVEN** cold has 2 workers, 28 orders for 15:00, and 10 for 16:00
-- **AND** dry has 3 workers, 20 orders for 15:00, and 32 for 16:00
+- **AND** dry has 3 workers, 20 orders for 15:00, and 30 for 16:00
 - **AND** every worker prepares exactly 10 orders an hour
 - **WHEN** nobody moves
 - **THEN** 8 orders are late
@@ -13,12 +13,12 @@ The program SHALL play a shift with two areas and two trucks and count the order
 #### Scenario: The hand example, one worker moves and stays
 - **GIVEN** the same shift
 - **WHEN** 1 worker moves from dry to cold at 14:00
-- **THEN** 0 orders are late at 15:00 and 12 at 16:00
+- **THEN** 0 orders are late at 15:00 and 10 at 16:00
 
 #### Scenario: The hand example, one worker helps and goes back
 - **GIVEN** the same shift
 - **WHEN** 1 worker moves to cold at 14:00 and back to dry at 15:00
-- **THEN** 0 orders are late at 15:00 and 4 at 16:00
+- **THEN** 0 orders are late at 15:00 and 2 at 16:00
 
 ### Requirement: Moving costs time
 A worker who changes area SHALL prepare no orders for 12 minutes.
