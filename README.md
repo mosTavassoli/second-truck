@@ -28,6 +28,8 @@ C. Send 1 to cold, then 1 to dry: 2 late
 D. Send 1 to cold, then 2 to dry: 0 late
 ```
 
+Then a simple rule, the baseline policy, chooses by itself and shows why. It also finds D.
+
 To see a random day with its disruptions, give any number from 1 to 200:
 
 ```
