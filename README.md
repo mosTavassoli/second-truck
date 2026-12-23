@@ -1,10 +1,32 @@
 # Second Truck
 
+[![tests](https://github.com/mosTavassoli/second-truck/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/mosTavassoli/second-truck/actions/workflows/tests.yml)
+[![license](https://img.shields.io/github/license/mosTavassoli/second-truck)](LICENSE)
+![Java 21](https://img.shields.io/badge/Java-21-blue)
+
 The choice that saves the first truck can hurt the second one.
 
 **A warehouse assistant that tests each way to move workers, asks a person, and keeps score of how often it was right.**
 
 **Status: step 1, testing the idea.** See the [tasks](openspec/changes/test-the-idea/tasks.md).
+
+## Run it
+
+You need Java 21 and Maven. It works on Windows, Linux and macOS.
+
+```
+mvn test
+java -cp target/classes secondtruck.HandExample
+```
+
+It plays [the example from page 1](docs/1-the-idea.md#one-example-with-numbers) and prints how many orders are late:
+
+```
+A. Do nothing:                    8 late
+B. Send 1 to cold:                10 late
+C. Send 1 to cold, then 1 to dry: 2 late
+D. Send 1 to cold, then 2 to dry: 0 late
+```
 
 ## Read in this order
 
@@ -29,3 +51,7 @@ No code is written before point 2.
 
 AI assistants help to write and review the plan and the code. Mostafa reads and approves each task before it goes into `main`.
 Everything here is simulated. No real warehouse uses it.
+
+## License
+
+[Apache 2.0](LICENSE)
