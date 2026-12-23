@@ -4,6 +4,7 @@ Short notes: what we chose, and why. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-23 | The macOS tests run once a week, not for each pull request | GitHub often had no free Mac. Then the tests were red, but nothing was broken |
 | 2026-12-23 | The outbox pattern is part of level 2, together with Kafka | Mostafa wants it, and it solves a real problem: a decision that is saved but never sent |
 | 2026-12-23 | The code uses the usual engineering words: scenario, disruption, policy, baseline | The project is public and serious. The first names, like `HiddenWorld`, sounded like a game |
 | 2026-12-23 | One pull request for each feature. Code can be public before Mostafa reads it, but not in `main` | We can see later what we built and why. It replaces the rule "no commit before reading" |
