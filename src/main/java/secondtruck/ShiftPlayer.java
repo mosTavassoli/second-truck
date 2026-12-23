@@ -44,7 +44,7 @@ class ShiftPlayer {
     }
 
     private void playOneStep(Worker worker) {
-        if (worker.order == null && worker.moveTo != null) {
+        if (worker.truckOfOrder == null && worker.moveTo != null) {
             worker.area = worker.moveTo;
             worker.moveTo = null;
             worker.walkingSteps = STEPS_TO_WALK;
@@ -53,13 +53,13 @@ class ShiftPlayer {
             worker.walkingSteps--;
             return;
         }
-        if (worker.order == null) {
+        if (worker.truckOfOrder == null) {
             startNextOrder(worker);
         }
-        if (worker.order != null) {
+        if (worker.truckOfOrder != null) {
             worker.workLeft -= worker.speed;
             if (worker.workLeft <= 0) {
-                worker.order = null;            // finished
+                worker.truckOfOrder = null;            // finished
             }
         }
     }
@@ -68,7 +68,7 @@ class ShiftPlayer {
     private void startNextOrder(Worker worker) {
         for (Truck truck : Truck.values()) {
             if (shift.takeOrder(truck, worker.area)) {
-                worker.order = truck;
+                worker.truckOfOrder = truck;
                 worker.workLeft = WORK_IN_ONE_ORDER;
                 return;
             }

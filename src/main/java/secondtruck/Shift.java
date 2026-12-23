@@ -15,7 +15,7 @@ class Shift {
         final int speed;         // orders in one hour
         int walkingSteps;        // more than 0: the worker is walking
         Area moveTo;             // not null: walk there after the current order
-        Truck order;             // the truck of the current order, or null when there is no order
+        Truck truckOfOrder;      // the truck of the current order, or null when there is no order
         int workLeft;            // how much work the current order still needs
 
         Worker(Area area, int speed) {
@@ -54,9 +54,9 @@ class Shift {
             waiting[truck.ordinal()][area.ordinal()] = 0;
         }
         for (Worker worker : workers) {
-            if (worker.order == truck) {
+            if (worker.truckOfOrder == truck) {
                 lateOrders++;
-                worker.order = null;
+                worker.truckOfOrder = null;
             }
         }
     }
