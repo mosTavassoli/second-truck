@@ -12,7 +12,7 @@ State  ->  Tester  ->  Shift leader  ->  Decision  ->  Score
 
 | Part | What it does | In the example from page 1 |
 |---|---|---|
-| **Simulated warehouse** | Pretends to be the real warehouse. It has surprises that the tester does not know | Workers prepare orders, trucks leave |
+| **Simulated warehouse** | Pretends to be the real warehouse. It has disruptions that the tester does not know | Workers prepare orders, trucks leave |
 | **State** | Remembers what is true now | "Cold has 2 workers. 28 orders are needed." |
 | **Tester** | Tries every choice on a copy, many times | "A: 8 late. B: 10 late. C: 2 late." |
 | **Shift leader** (a person) | Says yes or no | "Yes, choice C." |
@@ -44,6 +44,19 @@ Everything is one Java program. From step 2, it saves its data in PostgreSQL.
 | 15:00:01 | The system tests again, because it knows more now | A new prediction, and if the plan changed |
 | 16:00:00 | The second truck leaves | How many orders were late in total |
 | 16:00:01 | The score is updated for both predictions | "Promised 5 to 12. Result 9." |
+
+## The names in the code
+
+These pages use simple words. The code uses the words that engineers use.
+
+| Here | In the code |
+|---|---|
+| One day with its problems | A **scenario**, made by `ScenarioGenerator` |
+| The problems of a day | `Disruptions` |
+| A way to decide | A **policy** |
+| The simple rule | `BaselinePolicy` |
+| The tester | `SimulationPolicy` |
+| Playing a shift | `ShiftSimulator` |
 
 ## Three rules we never break
 

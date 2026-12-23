@@ -11,19 +11,19 @@
 
 ## 2. Play one shift
 
-- [x] 2.1 `Shift` and `ShiftPlayer`: play the hand example. **You see:** the same four totals as on page 1: 8, 10, 2, 0
-- [x] 2.2 `HiddenWorld`: create a shift from a seed. **You see:** two different seeds, two different days
-- [ ] 2.3 Add the surprises: late new orders, a slow area, a worker who goes home, an area that stops. **You see:** one day with its surprises
+- [x] 2.1 `Shift` and `ShiftSimulator`: play the worked example. **You see:** the same four totals as on page 1: 8, 10, 2, 0
+- [x] 2.2 `ScenarioGenerator`: create a shift from a seed. **You see:** two different seeds, two different days
+- [ ] 2.3 Add the disruptions: late new orders, a slow area, a worker who goes home, an area that stops. **You see:** one day with its disruptions
 
-## 3. The three players
+## 3. The three policies
 
-- [ ] 3.1 `SimpleRule`. **You see:** what it chooses in the hand example, and why
-- [ ] 3.2 `TestedChoice`. **You see:** its five predictions for one shift, and the time it needs
+- [ ] 3.1 `BaselinePolicy`. **You see:** what it chooses in the worked example, and why
+- [ ] 3.2 `SimulationPolicy`. **You see:** its five predictions for one shift, and the time it needs
 
 ## 4. Practice
 
 - [ ] 4.1 `Experiment` on the 200 practice shifts. **You see:** the first table
-- [ ] 4.2 We look at three shifts where the tested choice was wrong, and we understand why
+- [ ] 4.2 We look at three shifts where the simulation policy was wrong, and we understand why
 - [ ] 4.3 We write every changed number under "Changes" and save everything in Git. **After this, we change nothing**
 
 ## 5. The exam

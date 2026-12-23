@@ -17,6 +17,7 @@ class Shift {
         Area moveTo;             // not null: walk there after the current order
         Truck truckOfOrder;      // the truck of the current order, or null when there is no order
         int workLeft;            // how much work the current order still needs
+        boolean wentHome;
 
         Worker(Area area, int speed) {
             this.area = area;
@@ -27,6 +28,7 @@ class Shift {
     final List<Worker> workers = new ArrayList<>();
     private final int[][] waiting = new int[Truck.values().length][Area.values().length];
     int lateOrders;
+    int step;                    // the time: 0 is 14:00, and one step is 6 seconds
 
     void addWorkers(Area area, int count, int speed) {
         for (int i = 0; i < count; i++) {
