@@ -4,11 +4,11 @@ import java.util.List;
 import secondtruck.Shift.Area;
 import secondtruck.Shift.Truck;
 import secondtruck.Shift.Worker;
-import secondtruck.Surprises.GoesHome;
-import secondtruck.Surprises.NewOrder;
+import secondtruck.Disruptions.WorkerDeparture;
+import secondtruck.Disruptions.OrderArrival;
 
-/** Lets time pass in a shift, and makes the surprises happen. One step is 6 seconds. */
-class ShiftPlayer {
+/** Lets time pass in a shift, and makes the disruptions happen. One step is 6 seconds. */
+class ShiftSimulator {
 
     static final int STEPS_IN_ONE_MINUTE = 10;
     static final int STEPS_IN_ONE_HOUR = 60 * STEPS_IN_ONE_MINUTE;
@@ -21,33 +21,33 @@ class ShiftPlayer {
     static final int WORK_IN_ONE_ORDER = 60_000;
 
     private final Shift shift;
-    private final Surprises surprises;
+    private final Disruptions disruptions;
 
-    ShiftPlayer(Shift shift, Surprises surprises) {
+    ShiftSimulator(Shift shift, Disruptions disruptions) {
         this.shift = shift;
-        this.surprises = surprises;
+        this.disruptions = disruptions;
     }
 
-    void playOneHour() {
+    void simulateOneHour() {
         for (int i = 0; i < STEPS_IN_ONE_HOUR; i++) {
-            playOneStep();
+            simulateOneStep();
         }
     }
 
-    void playOneStep() {
+    void simulateOneStep() {
         for (Worker worker : shift.workers) {
             if (!worker.wentHome) {
                 workOrWalk(worker);
             }
         }
         shift.step++;
-        // surprises come after the work, so at 15:00 they happen before the next move
-        for (GoesHome goesHome : surprises.goHome()) {
-            if (goesHome.step() == shift.step) {
-                sendHome(shift.workers.get(goesHome.workerNumber()));
+        // disruptions come after the work, so at 15:00 they happen before the next move
+        for (WorkerDeparture departure : disruptions.workerDepartures()) {
+            if (departure.step() == shift.step) {
+                sendHome(shift.workers.get(departure.workerNumber()));
             }
         }
-        for (NewOrder order : surprises.newOrders()) {
+        for (OrderArrival order : disruptions.orderArrivals()) {
             if (order.step() == shift.step) {
                 shift.addOrders(Truck.SECOND, order.area(), 1);
             }
@@ -88,7 +88,7 @@ class ShiftPlayer {
             worker.walkingSteps--;
             return;
         }
-        int percent = surprises.speedPercent(worker.area, shift.step);
+        int percent = disruptions.speedPercent(worker.area, shift.step);
         if (percent == 0) {
             return;                             // the area stopped, so nobody works or starts an order
         }

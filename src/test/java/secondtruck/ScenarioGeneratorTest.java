@@ -5,15 +5,15 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
-import secondtruck.HiddenWorld.Orders;
+import secondtruck.ScenarioGenerator.Orders;
 import secondtruck.Shift.Area;
 import secondtruck.Shift.Truck;
 import secondtruck.Shift.Worker;
-import secondtruck.Surprises.GoesHome;
-import secondtruck.Surprises.NewOrder;
-import secondtruck.Surprises.SlowTime;
+import secondtruck.Disruptions.WorkerDeparture;
+import secondtruck.Disruptions.OrderArrival;
+import secondtruck.Disruptions.Slowdown;
 
-class HiddenWorldTest {
+class ScenarioGeneratorTest {
 
     /** If this fails on another Java version, the days are different there and the results cannot be compared. */
     @Test
@@ -22,30 +22,30 @@ class HiddenWorldTest {
                 Cold: 4 workers, Orders[firstTruck=48, secondTruckNow=28, secondTruckLater=12]
                 Dry:  6 workers, Orders[firstTruck=54, secondTruckNow=49, secondTruckLater=22]
                 Hidden speeds: [10, 9, 10, 9, 10, 8, 10, 10, 9, 10]
-                New orders that really come: 14 cold, 13 dry""", new HiddenWorld(1).toString());
+                New orders that really come: 14 cold, 13 dry""", new ScenarioGenerator(1).toString());
     }
 
     @Test
     void anotherSeedGivesAnotherDay() {
-        assertNotEquals(new HiddenWorld(1).toString(), new HiddenWorld(2).toString());
+        assertNotEquals(new ScenarioGenerator(1).toString(), new ScenarioGenerator(2).toString());
     }
 
     @Test
     void allNumbersStayInTheRangesOfThePlan() {
         for (int seed = 1; seed <= 200; seed++) {
-            HiddenWorld world = new HiddenWorld(seed);
-            assertBetween(3, 7, world.workersInCold);
-            for (Worker worker : world.createShift().workers) {
+            ScenarioGenerator scenario = new ScenarioGenerator(seed);
+            assertBetween(3, 7, scenario.workersInCold);
+            for (Worker worker : scenario.createShift().workers) {
                 assertBetween(8, 12, worker.speed);
             }
-            checkOrders(world.cold, world.workersInCold);
-            checkOrders(world.dry, HiddenWorld.WORKERS - world.workersInCold);
+            checkOrders(scenario.cold, scenario.workersInCold);
+            checkOrders(scenario.dry, ScenarioGenerator.WORKERS - scenario.workersInCold);
         }
     }
 
     @Test
     void theShiftHasTheWorkersAndOrdersOfTheDay() {
-        Shift shift = new HiddenWorld(1).createShift();         // the day in the first test
+        Shift shift = new ScenarioGenerator(1).createShift();         // the day in the first test
 
         assertEquals(4, shift.workers.stream().filter(worker -> worker.area == Area.COLD).count());
         assertEquals(6, shift.workers.stream().filter(worker -> worker.area == Area.DRY).count());
@@ -56,16 +56,16 @@ class HiddenWorldTest {
     }
 
     @Test
-    void allSurprisesStayInTheRangesOfThePlan() {
+    void allDisruptionsStayInTheRangesOfThePlan() {
         int slowDays = 0;
         int stopDays = 0;
         int goHomeDays = 0;
         for (int seed = 1; seed <= 200; seed++) {
-            Surprises surprises = new HiddenWorld(seed).surprises;
-            for (NewOrder order : surprises.newOrders()) {
+            Disruptions disruptions = new ScenarioGenerator(seed).disruptions;
+            for (OrderArrival order : disruptions.orderArrivals()) {
                 assertBetween(1, 600, order.step());                    // until 15:00
             }
-            for (SlowTime slow : surprises.slowTimes()) {
+            for (Slowdown slow : disruptions.slowdowns()) {
                 int minutes = (slow.toStep() - slow.fromStep()) / 10;
                 if (slow.speedPercent() == 0) {
                     stopDays++;
@@ -78,9 +78,9 @@ class HiddenWorldTest {
                     assertEquals(0, slow.fromStep());
                 }
             }
-            for (GoesHome goesHome : surprises.goHome()) {
+            for (WorkerDeparture departure : disruptions.workerDepartures()) {
                 goHomeDays++;
-                assertBetween(100, 1100, goesHome.step());              // 14:10 to 15:50
+                assertBetween(100, 1100, departure.step());              // 14:10 to 15:50
             }
         }
         // The plan says 50%, 15% and 10% of the days. Chance makes it a little more or less.

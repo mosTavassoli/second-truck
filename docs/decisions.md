@@ -4,6 +4,7 @@ Short notes: what we chose, and why. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-23 | The code uses the usual engineering words: scenario, disruption, policy, baseline | The project is public and serious. The first names, like `HiddenWorld`, sounded like a game |
 | 2026-12-23 | One pull request for each feature. Code can be public before Mostafa reads it, but not in `main` | We can see later what we built and why. It replaces the rule "no commit before reading" |
 | 2026-12-23 | The project is public, with the Apache 2.0 license | Anyone can read, run and check it |
 | 2026-12-23 | GitHub runs the tests on Windows, Linux and macOS after each push to `main` | We see quickly if something breaks, or works on only one system |

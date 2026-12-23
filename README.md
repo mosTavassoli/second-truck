@@ -16,7 +16,7 @@ You need Java 21 and Maven. It works on Windows, Linux and macOS.
 
 ```
 mvn test
-java -cp target/classes secondtruck.HandExample
+java -cp target/classes secondtruck.WorkedExample
 ```
 
 It plays [the example from page 1](docs/1-the-idea.md#one-example-with-numbers) and prints how many orders are late:
@@ -28,10 +28,10 @@ C. Send 1 to cold, then 1 to dry: 2 late
 D. Send 1 to cold, then 2 to dry: 0 late
 ```
 
-To see a random day with its surprises, give any number from 1 to 200:
+To see a random day with its disruptions, give any number from 1 to 200:
 
 ```
-java -cp target/classes secondtruck.HiddenWorld 2
+java -cp target/classes secondtruck.ScenarioGenerator 2
 ```
 
 ## Read in this order

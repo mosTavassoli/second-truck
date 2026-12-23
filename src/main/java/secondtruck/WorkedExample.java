@@ -6,9 +6,9 @@ import static secondtruck.Shift.Truck.FIRST;
 import static secondtruck.Shift.Truck.SECOND;
 
 /** The example from docs/1-the-idea.md. */
-class HandExample {
+class WorkedExample {
 
-    /** Plays the example and returns all late orders. The numbers say how many workers move. */
+    /** Simulates the example and returns all late orders. The numbers say how many workers move. */
     static int lateOrders(int toColdAt14, int toDryAt15) {
         Shift shift = new Shift();
         shift.addWorkers(COLD, 2, 10);
@@ -17,13 +17,13 @@ class HandExample {
         shift.addOrders(FIRST, DRY, 20);
         shift.addOrders(SECOND, COLD, 10);
         shift.addOrders(SECOND, DRY, 30);
-        ShiftPlayer player = new ShiftPlayer(shift, Surprises.NONE);
+        ShiftSimulator simulator = new ShiftSimulator(shift, Disruptions.NONE);
 
-        player.move(toColdAt14, COLD);      // 14:00
-        player.playOneHour();
+        simulator.move(toColdAt14, COLD);      // 14:00
+        simulator.simulateOneHour();
         shift.leave(FIRST);                 // 15:00
-        player.move(toDryAt15, DRY);
-        player.playOneHour();
+        simulator.move(toDryAt15, DRY);
+        simulator.simulateOneHour();
         shift.leave(SECOND);                // 16:00
         return shift.lateOrders;
     }
