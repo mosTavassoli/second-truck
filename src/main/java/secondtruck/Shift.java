@@ -49,6 +49,21 @@ class Shift {
         return true;
     }
 
+    /** The workers in this area who did not go home. */
+    int countWorkers(Area area) {
+        return (int) workers.stream().filter(worker -> !worker.wentHome && worker.area == area).count();
+    }
+
+    /** The orders for this truck that are not finished: the waiting ones, and the ones in the hands of workers. */
+    int countOrders(Truck truck, Area area) {
+        return waiting[truck.ordinal()][area.ordinal()] + countBusyWorkers(truck, area);
+    }
+
+    /** The workers who have an order for this truck in their hands. */
+    int countBusyWorkers(Truck truck, Area area) {
+        return (int) workers.stream().filter(worker -> worker.truckOfOrder == truck && worker.area == area).count();
+    }
+
     /** The truck leaves. Every order that is not finished is late, and nobody works on it any more. */
     void leave(Truck truck) {
         // orders that nobody started

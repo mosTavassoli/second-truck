@@ -25,6 +25,24 @@ continues. The range covers all orders that can still be late.
 - **WHEN** the shift ends with 14 late orders
 - **THEN** the program records that the prediction was wrong
 
+### Requirement: A good simple rule as the baseline
+The baseline policy SHALL pick the allowed choice with the fewest late orders for the next truck, in both areas together.
+
+#### Scenario: The worked example
+- **WHEN** the baseline policy decides at 14:00 and at 15:00 in the worked example
+- **THEN** it sends 1 worker to cold, then 2 to dry, and no order is late
+
+#### Scenario: Two choices are equally good
+- **WHEN** two choices have the same number of late orders
+- **THEN** it takes the one that moves fewer workers, and if that is also equal, the one to cold
+
+### Requirement: Know the best possible result
+The program SHALL find the fewest late orders that are possible on a day, by trying every pair of moves.
+
+#### Scenario: A policy cannot beat it
+- **WHEN** any policy decides on a day
+- **THEN** its late orders are not fewer than the best possible result of that day
+
 ### Requirement: Compare the policies fairly
 The program SHALL let all three policies handle the same shifts with the same information.
 

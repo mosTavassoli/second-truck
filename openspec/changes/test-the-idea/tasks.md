@@ -18,16 +18,17 @@
 ## 3. The three policies
 
 - [ ] 3.1 `BaselinePolicy`. **You see:** what it chooses in the worked example, and why
-- [ ] 3.2 `SimulationPolicy`. **You see:** its five predictions for one shift, and the time it needs
+- [ ] 3.2 Better days, and `Experiment` with the best possible result. **You see:** how many late orders somebody could have saved
+- [ ] 3.3 `SimulationPolicy`. **You see:** its five predictions for one shift, and the time it needs
 
 ## 4. Practice
 
-- [ ] 4.1 `Experiment` on the 200 practice shifts. **You see:** the first table
+- [ ] 4.1 `Experiment` with all policies on the 200 practice shifts. **You see:** the full table
 - [ ] 4.2 We look at three shifts where the simulation policy was wrong, and we understand why
 - [ ] 4.3 We write every changed number under "Changes" and save everything in Git. **After this, we change nothing**
 
 ## 5. The exam
 
-- [ ] 5.1 Play the 100 exam shifts one time
-- [ ] 5.2 Write one page with the result: pass or fail, the table, and what it does not prove
+- [ ] 5.1 Play the 500 exam shifts one time
+- [ ] 5.2 Write one page with the result: pass, fail or no answer, the table, and what it does not prove
 - [ ] 5.3 Mostafa explains the result without looking

@@ -8,7 +8,7 @@
 
 | Step | What you can show | Done when |
 |---|---|---|
-| **1. Test the idea** | A table: tested choices against a simple rule | 100 new shifts were played once, and the result is written down, good or bad |
+| **1. Test the idea** | A table: tested choices against a simple rule | 500 new shifts were played once, and the result is written down, good or bad |
 | **2. Real system** | A page where you see the warehouse and say yes or no | One decision goes from question to result, and is still there after a restart |
 | **3. Make it safe** | Proof that it survives trouble | Double clicks, old answers, and crashes never move a worker twice |
 | **4. Keep score** | "Inside my range 82 times out of 100" *(example)* | Every decision has a promise and a result, and weak areas get a warning |
@@ -44,7 +44,8 @@ decision and the message together, and send the message later. It can be sent tw
 
 ## When we stop or change
 
-- **Step 1 fails:** we may change the problem **once** and test on new shifts. If it fails again, we stop this idea.
+- **Step 1:** if trying choices on a copy passes the whole exam, the real system uses it. If not, the real system uses the
+  simple rule, and we say so.
 - **Step 5 fails:** we publish that the simple rules were better. The project is still good without AI.
 - **A step grows** beyond its plan: we cut it, or we move the extra part to a later step.
 

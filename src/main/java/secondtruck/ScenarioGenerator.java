@@ -33,16 +33,27 @@ class ScenarioGenerator {
         for (int i = 0; i < WORKERS; i++) {
             speeds[i] = pick(random, 8, 12);
         }
-        cold = createOrders(random, workersInCold);
-        dry = createOrders(random, WORKERS - workersInCold);
+        int[] firstTruck = createOrders(random);
+        int[] secondTruck = createOrders(random);
+        cold = planOrders(firstTruck[0], secondTruck[0]);
+        dry = planOrders(firstTruck[1], secondTruck[1]);
         disruptions = createDisruptions(random);
     }
 
-    /** A normal worker prepares 10 orders an hour. So 70% to 120% of that is 7 to 12 orders for each worker. */
-    private static Orders createOrders(SplittableRandom random, int workers) {
-        int firstTruck = pick(random, 7 * workers, 12 * workers);
-        int secondTruck = pick(random, 7 * workers, 12 * workers);
-        int now = secondTruck * 70 / 100;       // 70%, rounded down
+    /**
+     * The orders of one truck: first cold, then dry. Together they are 80% to 95% of what all workers can do in an hour.
+     * But up to 20 of them, the work of 2 workers, are in the wrong area. So a good move can help.
+     */
+    private int[] createOrders(SplittableRandom random) {
+        int allOrders = pick(random, 80, 95);           // all workers can do 100
+        int extraInCold = pick(random, -20, 20);        // less than 0: dry has too many
+        int coldOrders = allOrders * workersInCold / WORKERS + extraInCold;
+        return new int[] {coldOrders, allOrders - coldOrders};
+    }
+
+    /** 70% of the orders for the second truck are there at 14:00, rounded down. */
+    private static Orders planOrders(int firstTruck, int secondTruck) {
+        int now = secondTruck * 70 / 100;
         return new Orders(firstTruck, now, secondTruck - now);
     }
 
@@ -141,12 +152,8 @@ class ScenarioGenerator {
         ScenarioGenerator scenario = new ScenarioGenerator(seed);
         System.out.println("Seed " + seed + "\n" + scenario);
 
-        Shift shift = scenario.createShift();
-        ShiftSimulator simulator = new ShiftSimulator(shift, scenario.disruptions);
-        simulator.simulateOneHour();
-        shift.leave(Truck.FIRST);
-        simulator.simulateOneHour();
-        shift.leave(Truck.SECOND);
-        System.out.println("If nobody moves: " + shift.lateOrders + " late");
+        System.out.println("If nobody moves: " + Experiment.lateOrders(scenario, Experiment.DO_NOTHING) + " late");
+        System.out.println("With the baseline policy: " + Experiment.lateOrders(scenario, new BaselinePolicy()) + " late");
+        System.out.println("Best possible: " + Experiment.bestPossible(scenario) + " late");
     }
 }

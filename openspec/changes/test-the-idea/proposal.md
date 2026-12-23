@@ -2,8 +2,8 @@
 
 ## Why
 
-We believe that trying choices on a copy gives better decisions than a baseline policy. **We do not know it yet.** If it is
-not true, the rest of the project has no reason to exist. So we find out first, with little code.
+We believe that trying choices on a copy gives better decisions than a baseline policy. **We do not know it yet.** The answer
+decides which policy the real system uses. So we find out first, with little code.
 
 ## What Changes
 
@@ -18,23 +18,26 @@ The baseline policy must be a good one. Beating a weak baseline proves nothing.
 ## How we decide
 
 We write all the numbers down **first**. Then we use 200 **practice shifts** to build and fix the program. Then we save
-everything in Git and play 100 **exam shifts** that we have never used, **one time**.
+everything in Git and play 500 **exam shifts** that we have never used, **one time**.
 
-The idea passes only if both are true:
+Some late orders cannot be saved by anyone. So we first find the **best possible** result of each day, by trying every pair
+of moves. We count only the late orders above it: the ones that **somebody could have saved**.
+
+The simulation policy passes only if both are true. The exact rule is in [the design](design.md#5-a-fair-comparison).
 
 | Test | Pass |
 |---|---|
-| **Better** | If the baseline policy has 100 late orders in total, the simulation policy has 90 or fewer, and the difference is not just luck |
-| **Fast** | 95 of 100 decisions take less than 2 seconds on this laptop |
+| **Better** | It saves at least 25 of every 100 late orders that the baseline policy could have saved, and the difference is not just luck |
+| **Fast** | At least 95% of its decisions take less than 2 seconds on this laptop |
 
-If the baseline policy has fewer than 100 late orders in the whole exam, the shifts were too easy. Then the test gives **no
-answer**, not a pass.
+If the baseline policy has fewer than 200 late orders that somebody could have saved in the whole exam, there was too little to
+win. Then the test gives **no answer**, not a pass.
 
 We also write down two things that are not part of the pass or fail: which choices were used, and how often the real
 result was inside the predicted range.
 
-**If it fails,** we publish the result. We may change the problem once and use 100 new exam shifts. If it fails again, we
-stop.
+**If it passes,** the real system uses the simulation policy. **If it fails or gives no answer,** the real system uses the
+baseline policy, because it is simpler. We publish the result in every case. We do not change the days and try again.
 
 ## Capabilities
 
