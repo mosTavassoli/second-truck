@@ -28,6 +28,12 @@ C. Send 1 to cold, then 1 to dry: 2 late
 D. Send 1 to cold, then 2 to dry: 0 late
 ```
 
+To see a random day with its surprises, give any number from 1 to 200:
+
+```
+java -cp target/classes secondtruck.HiddenWorld 2
+```
+
 ## Read in this order
 
 | | Page | You will know |
@@ -44,7 +50,7 @@ D. Send 1 to cold, then 2 to dry: 0 late
 1. **Read.** Every step starts as a short plan in `openspec/changes/`.
 2. **Explain.** Mostafa explains the plan without looking at it. If that is hard, the plan is wrong, and we fix the plan.
 3. **Build.** One small task at a time. Each task says which files it touches.
-4. **Check.** We run it, and Mostafa reads the code. Only then we commit. The commit starts with the task number.
+4. **Check.** Each feature gets one pull request. The tests run, another AI reviews it, and Mostafa reads the code. Only then we merge.
 5. **Close.** When all tasks of a step are done, the plan moves to the archive, and `openspec/specs/` says what the system does now.
 
 No code is written before point 2.
