@@ -29,6 +29,11 @@ class WorkedExampleTest {
     }
 
     @Test
+    void theBaselinePolicyFindsChoiceD() {
+        assertEquals(0, WorkedExample.lateOrdersWithBaseline());
+    }
+
+    @Test
     void anAreaMustKeepOneWorker() {
         assertThrows(IllegalArgumentException.class, () -> WorkedExample.lateOrders(3, 0));
     }

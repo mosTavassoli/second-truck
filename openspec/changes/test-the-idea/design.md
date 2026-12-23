@@ -55,6 +55,14 @@ On page 1, choice D is "move 1 to cold" at 14:00 and "move 2 to dry" at 15:00.
 
 All three get the same information. The baseline policy is strong: it finds choice D on page 1 alone.
 
+**What a policy sees** is in `Situation`: the workers and the unfinished orders in each area, and which area is slow. At
+14:00 a policy is not told about later disruptions. At 15:00 it sees their effect: fewer workers, or more orders left.
+No policy is told that an area is stopped.
+
+**How the baseline calculates.** A worker has 60 minutes, and one order takes 6. A worker who moves has 48. In a slow area,
+30 minutes count as 15. We count only whole orders for each worker. A worker with an order in their hands needs about 3
+minutes to finish it before they can move.
+
 At 14:00, the simulation policy expects the baseline policy to be used at 15:00. At 15:00 it tests again and may choose something else.
 We save both predictions and mark when the plan changed.
 
@@ -72,7 +80,7 @@ We save both predictions and mark when the plan changed.
 | Late new orders | 50% to 150% of the plan, between 14:00 and 15:00 | No | 75% to 125% of the plan |
 | Slow area | In half of the shifts, one area is slow from 14:00: 40% to 70% speed for 15 to 60 minutes | "Half speed, about 30 minutes" | Half speed, 20 to 40 minutes |
 | A worker goes home | In 10% of the shifts, between 14:10 and 15:50 | Only after it happens | Never |
-| An area stops | In 15% of the shifts, for 10 to 20 minutes | Only after it happens | Never |
+| An area stops | In 15% of the shifts, for 10 to 20 minutes | No. They only see fewer finished orders | Never |
 
 "What its workers can do in an hour" means 10 orders for each worker. We do not use the hidden speeds here, because then
 the number of orders would tell the policies something about them. Speeds and orders are whole numbers.
@@ -106,7 +114,7 @@ Every value in a range has the same chance. These numbers are invented. They are
 
 ### 6. The files
 
-One Maven project. About seven small classes:
+One Maven project. About nine small classes:
 
 | File | Its one job |
 |---|---|
@@ -114,6 +122,8 @@ One Maven project. About seven small classes:
 | `ShiftSimulator` | Simulates a shift from one moment to another |
 | `Disruptions` | The list of what will go differently in one shift |
 | `ScenarioGenerator` | Creates real shifts and their disruptions |
+| `Situation` | What a policy can see when it decides |
+| `Move` | One of the five choices |
 | `BaselinePolicy` | A good simple rule. We compare everything with it |
 | `SimulationPolicy` | Tries the five choices on copies |
 | `Experiment` | Plays all seeds and prints the table |
@@ -130,3 +140,5 @@ One Maven project. About seven small classes:
 
 - **2026-12-23, before practice:** we removed the row "Still slow at 15:00". A slow time starts at 14:00 and takes at most 60
   minutes, so it is always over at 15:00. No number changed.
+- **2026-12-23, before practice:** no policy is told that an area is stopped. Before, the table said "only after it happens".
+  It is the same for all policies, and it keeps the rules simple.
