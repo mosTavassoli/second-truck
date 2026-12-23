@@ -36,6 +36,13 @@ The baseline policy SHALL pick the allowed choice with the fewest late orders fo
 - **WHEN** two choices have the same number of late orders
 - **THEN** it takes the one that moves fewer workers, and if that is also equal, the one to cold
 
+### Requirement: Know the best possible result
+The program SHALL find the fewest late orders that are possible on a day, by trying every pair of moves.
+
+#### Scenario: A policy cannot beat it
+- **WHEN** any policy decides on a day
+- **THEN** its late orders are not fewer than the best possible result of that day
+
 ### Requirement: Compare the policies fairly
 The program SHALL let all three policies handle the same shifts with the same information.
 

@@ -19,10 +19,10 @@ class ScenarioGeneratorTest {
     @Test
     void seed1AlwaysGivesThisDay() {
         assertEquals("""
-                Cold: 4 workers, Orders[firstTruck=48, secondTruckNow=28, secondTruckLater=12]
-                Dry:  6 workers, Orders[firstTruck=54, secondTruckNow=49, secondTruckLater=22]
+                Cold: 4 workers, Orders[firstTruck=33, secondTruckNow=15, secondTruckLater=7]
+                Dry:  6 workers, Orders[firstTruck=48, secondTruckNow=40, secondTruckLater=18]
                 Hidden speeds: [10, 9, 10, 9, 10, 8, 10, 10, 9, 10]
-                New orders that really come: 14 cold, 13 dry""", new ScenarioGenerator(1).toString());
+                New orders that really come: 8 cold, 23 dry""", new ScenarioGenerator(1).toString());
     }
 
     @Test
@@ -38,8 +38,13 @@ class ScenarioGeneratorTest {
             for (Worker worker : scenario.createShift().workers) {
                 assertBetween(8, 12, worker.speed);
             }
-            checkOrders(scenario.cold, scenario.workersInCold);
-            checkOrders(scenario.dry, ScenarioGenerator.WORKERS - scenario.workersInCold);
+            // 10 workers prepare 100 orders an hour, and a day has 80 to 95 for each truck.
+            assertBetween(80, 95, scenario.cold.firstTruck() + scenario.dry.firstTruck());
+            assertBetween(80, 95, secondTruck(scenario.cold) + secondTruck(scenario.dry));
+            // Each area gets its fair part, and then up to 20 orders more or less.
+            int fairPart = 95 * scenario.workersInCold / 10;
+            assertBetween(80 * scenario.workersInCold / 10 - 20, fairPart + 20, scenario.cold.firstTruck());
+            assertBetween(80 * scenario.workersInCold / 10 - 20, fairPart + 20, secondTruck(scenario.cold));
         }
     }
 
@@ -49,10 +54,10 @@ class ScenarioGeneratorTest {
 
         assertEquals(4, shift.workers.stream().filter(worker -> worker.area == Area.COLD).count());
         assertEquals(6, shift.workers.stream().filter(worker -> worker.area == Area.DRY).count());
-        assertEquals(48, takeAllOrders(shift, Truck.FIRST, Area.COLD));
-        assertEquals(54, takeAllOrders(shift, Truck.FIRST, Area.DRY));
-        assertEquals(28, takeAllOrders(shift, Truck.SECOND, Area.COLD));
-        assertEquals(49, takeAllOrders(shift, Truck.SECOND, Area.DRY));
+        assertEquals(33, takeAllOrders(shift, Truck.FIRST, Area.COLD));
+        assertEquals(48, takeAllOrders(shift, Truck.FIRST, Area.DRY));
+        assertEquals(15, takeAllOrders(shift, Truck.SECOND, Area.COLD));
+        assertEquals(40, takeAllOrders(shift, Truck.SECOND, Area.DRY));
     }
 
     @Test
@@ -97,9 +102,8 @@ class ScenarioGeneratorTest {
         return count;
     }
 
-    private static void checkOrders(Orders orders, int workers) {
-        assertBetween(7 * workers, 12 * workers, orders.firstTruck());
-        assertBetween(7 * workers, 12 * workers, orders.secondTruckNow() + orders.secondTruckLater());
+    private static int secondTruck(Orders orders) {
+        return orders.secondTruckNow() + orders.secondTruckLater();
     }
 
     private static void assertBetween(int min, int max, int number) {

@@ -4,6 +4,7 @@ Short notes: what we chose, and why. Newest first.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-23 | New days and a new measure for the exam, and the real system uses the policy that wins | With the first days, even the best possible result could not pass the exam. The details are under "Changes" in the design |
 | 2026-12-23 | The macOS tests run once a week, not for each pull request | GitHub often had no free Mac. Then the tests were red, but nothing was broken |
 | 2026-12-23 | The outbox pattern is part of level 2, together with Kafka | Mostafa wants it, and it solves a real problem: a decision that is saved but never sent |
 | 2026-12-23 | The code uses the usual engineering words: scenario, disruption, policy, baseline | The project is public and serious. The first names, like `HiddenWorld`, sounded like a game |
