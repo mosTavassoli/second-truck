@@ -95,7 +95,7 @@ Can we do better? Yes. After 15:00, cold needs only 10 orders, and one worker ca
 day, not only the next truck. And D is easy to miss.
 
 This example is small, so a good simple rule also finds D. Our system must be better on **hard** days, with slow workers
-and surprises. We do not know yet if it is. That is the first thing we test.
+and disruptions. We do not know yet if it is. That is the first thing we test.
 
 Real days are harder. Workers are not equally fast. Machines slow down. New orders arrive.
 
