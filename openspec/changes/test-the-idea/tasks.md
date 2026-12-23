@@ -11,7 +11,7 @@
 
 ## 2. Play one shift
 
-- [ ] 2.1 `Shift` and `ShiftPlayer`: play the hand example. **You see:** the same four totals as on page 1: 8, 10, 2, 0
+- [x] 2.1 `Shift` and `ShiftPlayer`: play the hand example. **You see:** the same four totals as on page 1: 8, 10, 2, 0
 - [ ] 2.2 `HiddenWorld`: create a shift from a seed. **You see:** two different seeds, two different days
 
 ## 3. The three players
