@@ -21,7 +21,7 @@ Each level makes the system closer to a real one. **We plan a level only when th
 | Level | The real problem | What it brings |
 |---|---|---|
 | **1. One warehouse** (version 1) | Should I move workers? | Java, Spring Boot, PostgreSQL, a little AI |
-| **2. Two systems** | In real life, the warehouse is a different system. Its messages come late, twice, or in the wrong order | Kafka |
+| **2. Two systems** | In real life, the warehouse is a different system. Its messages come late, twice, or in the wrong order | Kafka and the outbox pattern |
 | **3. It runs all day** | It must work at night, when nobody looks. We must see problems and update it without stopping | Monitoring, alerts, automatic deployment, Kubernetes |
 | **4. More decisions** | Milk is missing. A machine is slow. Too many orders come | Stock, and many people changing the same data |
 | **5. An AI agent** | Somebody must find out *why* cold is slow, and suggest a new choice | An agent with tools and limits. A good score gives it more freedom, a bad score takes it away |
@@ -37,6 +37,10 @@ A new technology may enter only when:
 
 Example: we do not add Kafka because it is modern. At level 2, we first show that a message is lost when our program is
 down. Then we test if Kafka solves it. If something simpler works, we use that.
+
+The **outbox pattern** is for another problem at level 2. We save "move 1 worker" in PostgreSQL, and then we must tell the
+warehouse. If the program stops between the two, the move is saved but nobody hears about it. With an outbox, we save the
+decision and the message together, and send the message later. It can be sent twice, so the warehouse must ignore the second one.
 
 ## When we stop or change
 

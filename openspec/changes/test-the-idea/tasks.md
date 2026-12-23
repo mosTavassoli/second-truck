@@ -13,7 +13,7 @@
 
 - [x] 2.1 `Shift` and `ShiftSimulator`: play the worked example. **You see:** the same four totals as on page 1: 8, 10, 2, 0
 - [x] 2.2 `ScenarioGenerator`: create a shift from a seed. **You see:** two different seeds, two different days
-- [ ] 2.3 Add the disruptions: late new orders, a slow area, a worker who goes home, an area that stops. **You see:** one day with its disruptions
+- [x] 2.3 Add the disruptions: late new orders, a slow area, a worker who goes home, an area that stops. **You see:** one day with its disruptions
 
 ## 3. The three policies
 
