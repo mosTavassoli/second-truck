@@ -49,10 +49,12 @@ class Shift {
 
     /** The truck leaves. Every order that is not finished is late, and nobody works on it any more. */
     void leave(Truck truck) {
+        // orders that nobody started
         for (Area area : Area.values()) {
             lateOrders += waiting[truck.ordinal()][area.ordinal()];
             waiting[truck.ordinal()][area.ordinal()] = 0;
         }
+        // orders that a worker started but did not finish
         for (Worker worker : workers) {
             if (worker.truckOfOrder == truck) {
                 lateOrders++;
