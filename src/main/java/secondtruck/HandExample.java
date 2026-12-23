@@ -17,7 +17,7 @@ class HandExample {
         shift.addOrders(FIRST, DRY, 20);
         shift.addOrders(SECOND, COLD, 10);
         shift.addOrders(SECOND, DRY, 30);
-        ShiftPlayer player = new ShiftPlayer(shift);
+        ShiftPlayer player = new ShiftPlayer(shift, Surprises.NONE);
 
         player.move(toColdAt14, COLD);      // 14:00
         player.playOneHour();

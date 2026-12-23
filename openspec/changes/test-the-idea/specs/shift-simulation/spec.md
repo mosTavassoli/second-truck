@@ -56,6 +56,18 @@ The program SHALL create exactly the same shift, with the same surprises, every 
 - **WHEN** seed 7 is played two times with the same choices
 - **THEN** both runs give the same late orders
 
+### Requirement: Surprises happen at their time
+The program SHALL make each surprise happen at its own time in the shift.
+
+#### Scenario: Cold stops for 12 minutes
+- **GIVEN** cold has 1 worker who prepares 10 orders an hour, and 10 orders for 15:00
+- **WHEN** cold stops from 14:30 to 14:42
+- **THEN** 2 orders are late
+
+#### Scenario: A worker goes home in the middle of an order
+- **WHEN** a worker goes home and did not finish the current order
+- **THEN** the order goes back, and another worker can start it again
+
 ### Requirement: Surprises stay hidden
 The program SHALL NOT give a player information about surprises that have not happened yet.
 
