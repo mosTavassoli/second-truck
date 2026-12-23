@@ -66,7 +66,7 @@ We save both predictions and mark when the plan changed.
 | | In the real shift (hidden) | What the players know | What the tester imagines |
 |---|---|---|---|
 | Workers in cold at 14:00 | 3 to 7 of the 10 | Yes | |
-| Speed of a worker | 8 to 12 orders an hour, different for each | "10 an hour" | 9 to 11 |
+| Speed of a worker | 8 to 12 orders an hour, picked for each worker | "10 an hour" | 9 to 11 |
 | Orders for 15:00, each area | 70% to 120% of what its workers can do in an hour | Yes | |
 | Orders for 16:00, each area | 70% to 120% of the same. 70% of them are there at 14:00 | The orders that are there, and the plan for the rest | |
 | Late new orders | 50% to 150% of the plan, between 14:00 and 15:00 | No | 75% to 125% of the plan |
@@ -74,6 +74,10 @@ We save both predictions and mark when the plan changed.
 | Still slow at 15:00 | | "Still slow, about 10 minutes more" | 5 to 20 minutes more |
 | A worker goes home | In 10% of the shifts, between 14:10 and 15:50 | Only after it happens | Never |
 | An area stops | In 15% of the shifts, for 10 to 20 minutes | Only after it happens | Never |
+
+"What its workers can do in an hour" means 10 orders for each worker. We do not use the hidden speeds here, because then
+the number of orders would tell the players something about them. Speeds and orders are whole numbers.
+Two workers can have the same speed. The 70% is rounded down.
 
 Every value in a range has the same chance. These numbers are invented. They are not from a real warehouse.
 
