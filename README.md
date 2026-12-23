@@ -26,3 +26,6 @@ The choice that saves the first truck can hurt the second one.
 5. **Close.** When all tasks of a step are done, the plan moves to the archive, and `openspec/specs/` says what the system does now.
 
 No code is written before point 2.
+
+AI assistants help to write and review the plan and the code. Mostafa reads and approves each task before it goes into `main`.
+Everything here is simulated. No real warehouse uses it.
